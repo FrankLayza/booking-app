@@ -7,9 +7,13 @@ func main() {
 	conferenceName := "GO Conference"
 	const conferenceTickets int = 50
 	var remainingTickets uint = 50
+	//var bookings [50]string  -- format of defining arrays in Go
+	var bookings []string
+
 	fmt.Printf("Welcome to %v Booking App\n", conferenceName)
 	fmt.Printf("We have total of %v tickets and %v are still available.\n", conferenceTickets, remainingTickets)
 	fmt.Println("GET YOUR TICKET HERE")
+
 
 	var firstName string
 	var lastName string
@@ -28,7 +32,14 @@ func main() {
 	fmt.Println("Enter the number of tickets:")
 	fmt.Scan(&userTicket)
 
-	fmt.Printf("Thank you %v %v for booking %v tickets. You will receive a confirmation email at %v\n", firstName, lastName, userTicket, email)
+	bookings = append(bookings, firstName + " " + lastName)
 
+
+
+	remainingTickets = remainingTickets - uint(userTicket)
+
+	fmt.Printf("Thank you %v %v for booking %v tickets. You will receive a confirmation email at %v\n", firstName, lastName, userTicket, email)
+	fmt.Printf("%v tickets remainig for %v\n", remainingTickets, conferenceName)
+	fmt.Printf("These are all our bookings: %v\n", bookings)
 }
 
